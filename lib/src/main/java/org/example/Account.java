@@ -1,12 +1,14 @@
+package org.example;
+
 import java.math.BigDecimal;
 
 public class Account {
     private final String id;
     private BigDecimal balance;
 
-    public Account(String id, BigDecimal balance) {
+    public Account(String id) {
         this.id = id;
-        this.balance = balance;
+        this.balance = BigDecimal.ZERO;
     }
 
     public String getId() {
@@ -15,5 +17,24 @@ public class Account {
 
     public BigDecimal getBalance() {
         return balance;
+    }
+
+    public void withdraw(BigDecimal amount) {
+        this.checkPositiveAmount(amount);
+        if (balance.compareTo(amount) < 0) {
+            throw new IllegalArgumentException("Insufficient funds");
+        }
+        this.balance = balance.subtract(amount);
+    }
+
+    public void deposit(BigDecimal amount) {
+        this.checkPositiveAmount(amount);
+        this.balance = balance.add(amount);
+    }
+
+    private void checkPositiveAmount(BigDecimal amount) {
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Amount must be positive");
+        }
     }
 }
