@@ -24,6 +24,22 @@ public class TransferServiceTest {
     }
 
     @Test
+    void transferMovesFundsBetweenAccounts() {
+        TransferService service = new TransferService();
+        Account a = new Account("acc-1");
+        Account b = new Account("acc-2");
+        a.deposit(new BigDecimal("100"));
+        b.deposit(new BigDecimal("20"));
+        service.accounts.put("acc-1", a);
+        service.accounts.put("acc-2", b);
+
+        service.transfer("acc-1", "acc-2", new BigDecimal("30"));
+
+        assertEquals(new BigDecimal("70"), a.getBalance());
+        assertEquals(new BigDecimal("50"), b.getBalance());
+    }
+
+    @Test
     void transferToSelfIsANoOp() {
         TransferService service = new TransferService();
         Account account = new Account("acc-1");
