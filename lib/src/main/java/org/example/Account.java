@@ -1,10 +1,12 @@
 package org.example;
 
 import java.math.BigDecimal;
+import java.util.concurrent.locks.ReentrantLock;
 
 public class Account {
     private final String id;
     private BigDecimal balance;
+    final ReentrantLock lock = new ReentrantLock();
 
     public Account(String id) {
         this.id = id;
